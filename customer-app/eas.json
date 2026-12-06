@@ -1,0 +1,42 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": false,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qsbvfxotwqszniafbedi.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_zweAlr0gSDz0YsH1qgmVCg_oSDvKWhi",
+        "EXPO_PUBLIC_TEST_MODE": "true"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_TEST_MODE": "true",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qsbvfxotwqszniafbedi.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_zweAlr0gSDz0YsH1qgmVCg_oSDvKWhi"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_TEST_MODE": "false",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://qsbvfxotwqszniafbedi.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_zweAlr0gSDz0YsH1qgmVCg_oSDvKWhi"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
