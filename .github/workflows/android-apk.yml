@@ -1,0 +1,53 @@
+name: Build Android APK (test)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: customer-app
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: https://qsbvfxotwqszniafbedi.supabase.co
+      EXPO_PUBLIC_SUPABASE_KEY: sb_publishable_zweAlr0gSDz0YsH1qgmVCg_oSDvKWhi
+      EXPO_PUBLIC_TEST_MODE: "true"
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: customer-app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build release APK (signed with the test/debug key)
+        working-directory: customer-app/android
+        run: ./gradlew assembleRelease --no-daemon
+      - run: cp android/app/build/outputs/apk/release/app-release.apk ../mdj-gold-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mdj-gold-test-apk
+          path: mdj-gold-test.apk
+      - name: Publish as a GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-build-${{ github.run_number }}
+          name: MDJ Gold test build ${{ github.run_number }}
+          prerelease: true
+          files: mdj-gold-test.apk
+          body: Test build. Connects to the TEST server only. No real money.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: write
